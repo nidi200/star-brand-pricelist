@@ -1,6 +1,6 @@
 var CFG = {
     url: "https://omhvzowwxzokwrofnceh.supabase.co",
-    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9taHZ6b3d3eHpva3dyb2ZuY2VoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Mjg1MTgsImV4cCI6MjExMzMwNDUxOH0.IMzQ5KHQhJ00DvvTqOu8Uc0qLlB5gBQA6k0DXpuFtg",
+    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9taHZ6b3d3eHpva3dyb2ZuY2VoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Mjg1MTgsImV4cCI6MjExMzMwNDUxOH0.IMzQ5KHQhJ00DvvTqOu8Uc0qLlFh5gBQA6k0DXpuFtg",
   },
   LOGO =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230b2a6f'/%3E%3Cpath d='M50 12l11 26 28 2-21 18 7 27-25-15-25 15 7-27-21-18 28-2z' fill='%23fff'/%3E%3C/svg%3E",
