@@ -31,3 +31,22 @@ To learn more, take a look at the following resources:
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 - [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+
+## Supabase updates for list access, Both lists and bulk clients
+
+This version adds: list chips + a combined **Both lists** search on the Pages screen,
+per-client (View Only) price-list access, and bulk client account creation with
+generated passwords. Two one-time backend steps are needed in the Supabase project
+(`omhvzowwxzokwrofnceh.supabase.co`):
+
+1. **Database** - open Supabase Dashboard -> SQL editor and run
+   `supabase/migrations/20261221_viewer_list_access.sql`.
+   It adds `profiles.list_ids`, gives existing View Only accounts the list in use,
+   and restricts View Only accounts to the price lists ticked for them.
+2. **Edge function** - open Edge Functions -> `admin-users`, replace its code with
+   `supabase/functions/admin-users/index.ts`, and Deploy. It accepts `list_ids` on
+   `create` / `update` and adds the `bulk_create` action used by
+   "Bulk create clients". Keep the existing `SETUP_CODE` secret.
+
+Until step 2 is done, "Bulk create clients" cannot create accounts; until step 1 is
+done, View Only accounts still see the list marked "in use".
