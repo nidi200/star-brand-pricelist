@@ -1,0 +1,11 @@
+{
+  "appId": "com.gstar.pricelist",
+  "appName": "G Star Price List",
+  "webDir": "www",
+  "server": {
+    "url": "https://g-star-pricelist.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": { "allowMixedContent": false }
+}
