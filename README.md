@@ -12,3 +12,16 @@ GitHub > Actions > "Build Android APK" > Run workflow. When it finishes, downloa
 `G-Star-Price-List-apk` artifact, unzip it and install `G-Star-Price-List.apk`
 (allow "install unknown apps" on the phone). The app opens the live site, so website
 updates reach it without a new APK.
+
+## iOS app (IPA)
+An iOS build is available from GitHub Actions > "Build iOS IPA" > Run workflow.
+It creates a signed IPA for App Store Connect/TestFlight. Before running it, add
+these repository actions secrets under Settings > Secrets and variables > Actions:
+
+- `IOS_DISTRIBUTION_CERTIFICATE_P12_BASE64`: base64-encoded Apple Distribution `.p12` certificate.
+- `IOS_DISTRIBUTION_CERTIFICATE_PASSWORD`: password for that `.p12` file.
+- `IOS_PROVISIONING_PROFILE_BASE64`: base64-encoded App Store provisioning profile for `com.gstar.pricelist`.
+- `IOS_TEAM_ID`: your Apple Developer Team ID.
+
+Download the `G-Star-Price-List-ipa` workflow artifact after the build completes.
+Apple signing credentials are required; do not commit them to the repository.
