@@ -1,0 +1,70 @@
+
+name: Build G Star Price List iOS Simulator App
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android-app/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Capacitor and generate iOS project
+        working-directory: android-app
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          mkdir -p www
+          if [ ! -f www/index.html ]; then
+            printf '<!doctype html><html><head><meta charset="utf-8"><title>G Star Price List</title></head><body>Loading G Star Price List...</body></html>' > www/index.html
+          fi
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build for iOS Simulator
+        working-directory: android-app/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then
+            xcodebuild \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Debug \
+              -sdk iphonesimulator \
+              -destination 'generic/platform=iOS Simulator' \
+              -derivedDataPath ../../build \
+              CODE_SIGNING_ALLOWED=NO \
+              build
+          else
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Debug \
+              -sdk iphonesimulator \
+              -destination 'generic/platform=iOS Simulator' \
+              -derivedDataPath ../../build \
+              CODE_SIGNING_ALLOWED=NO \
+              build
+          fi
+
+      - name: Package simulator app
+        run: |
+          cd android-app/build/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent App.app G-Star-Price-List-iOS-Simulator.zip
+
+      - name: Upload iOS simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: G-Star-Price-List-iOS-Simulator
+          path: android-app/build/Build/Products/Debug-iphonesimulator/G-Star-Price-List-iOS-Simulator.zip
