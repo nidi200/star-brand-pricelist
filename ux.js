@@ -36,4 +36,33 @@ showResults=function(){_sr.apply(this,arguments);
     d.innerHTML='<button class="btn sec sm" onclick="uxShare(this,\'wa\')">\u{1F4AC} WhatsApp</button><button class="btn sec sm" onclick="uxShare(this,\'cp\')">\u{1F4CB} Copy</button>';
     (r.lastElementChild||r).appendChild(d)});
 };
+
+/* ---- Keyboard shortcuts (PC), Tally-style ---- */
+function typing(t){return t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.id!=="q"&&t.id!=="hq"}
+function focusSearch(){go("pages");setTimeout(function(){var q=document.getElementById("q");if(q){q.focus();q.select()}},30)}
+function hl(d){var rs=[].slice.call(document.querySelectorAll("#out .res"));if(!rs.length)return;var i=rs.findIndex(function(r){return r.classList.contains("kbsel")});
+  if(i>=0)rs[i].classList.remove("kbsel");i=Math.max(0,Math.min(rs.length-1,i<0?(d>0?0:rs.length-1):i+d));rs[i].classList.add("kbsel");rs[i].scrollIntoView({block:"center",behavior:"smooth"})}
+var KEYS=[["F2","Search","s"],["Alt+H","Home","home"],["Alt+P","Price List","pages"],["Alt+L","Price lists","lists","a"],["Alt+O","Old rates","old","a"],["Alt+A","Accounts","accounts","a"],["Alt+Y","Activity","activity"],["Alt+E","Edit mode","e","ed"],["Esc","Clear / Back","x"]];
+function allowed(k){return !k[3]||(k[3]==="a"?isAdmin():canEditRaw())}
+function canEditRaw(){try{return isAdmin()||role()==="editor"}catch(e){return false}}
+function drawBar(){var b=document.getElementById("kbbar");if(!S.me){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="kbbar";document.body.appendChild(b)}
+  b.innerHTML=KEYS.filter(allowed).map(function(k){return '<span><kbd>'+k[0]+'</kbd> '+k[1]+'</span>'}).join("")}
+document.addEventListener("keydown",function(e){
+  if(!S||!S.me)return;var k=e.key,t=e.target;
+  var md=document.querySelector(".modal .box,#modal .box");
+  if(k==="Escape"){var q=document.getElementById("q");if(md)return;if(q&&S.q){pvClear();e.preventDefault()}else if(S.tab!=="home"&&!typing(t)){go("home");e.preventDefault()}return}
+  if(typing(t)||md)return;
+  var inQ=t&&t.id==="q";
+  if(k==="F2"||(k==="/"&&!inQ)||((e.ctrlKey||e.metaKey)&&k.toLowerCase()==="k")){e.preventDefault();focusSearch();return}
+  if(e.altKey){var m={h:"home",p:"pages",l:"lists",o:"old",a:"accounts",y:"activity"}[k.toLowerCase()];
+    if(m){var ok=KEYS.filter(function(x){return x[2]===m})[0];if(ok&&allowed(ok)){e.preventDefault();go(m)}return}
+    if(k.toLowerCase()==="e"&&canEditRaw()){e.preventDefault();if(S.tab!=="pages")go("pages");toggleEM()}return}
+  if(S.tab==="pages"&&document.querySelector("#out .res")){
+    if(k==="ArrowDown"){e.preventDefault();if(inQ)t.blur();hl(1)}
+    else if(k==="ArrowUp"){e.preventDefault();if(inQ)t.blur();hl(-1)}
+    else if(k==="Enter"){var r=document.querySelector("#out .res.kbsel");if(r){e.preventDefault();var b=r.querySelector(".shr .btn:last-child");if(b)b.click()}}
+  }
+});
+var _r2=render;render=function(){_r2.apply(this,arguments);drawBar()};
 })();

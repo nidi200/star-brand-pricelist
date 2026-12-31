@@ -102,3 +102,10 @@ img{max-width:100%}
   .shr .btn{flex:1}
   .card:has(>#q){top:50px}
 }
+#kbbar{display:none}
+@media(min-width:900px){
+  #kbbar{display:flex;gap:6px 16px;flex-wrap:wrap;position:fixed;left:224px;right:0;bottom:0;background:#0b2a6f;color:#cfd8f0;padding:6px 16px;font-size:12px;z-index:7}
+  #kbbar kbd{background:#fff;color:#0b2a6f;border-radius:4px;padding:1px 6px;font-weight:bold;font-family:inherit}
+  .content{padding-bottom:48px}
+}
+.res.kbsel{outline:3px solid #c8281e;outline-offset:-3px;background:#fff6f5}
