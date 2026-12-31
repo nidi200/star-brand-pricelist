@@ -2,12 +2,13 @@
 (function(){
 var ICON={home:"\u{1F3E0}",pages:"\u{1F4D6}",lists:"\u{1F4CB}",old:"\u{1F552}",cmp:"\u21C4",compare:"\u21C4",accounts:"\u{1F465}",activity:"\u{1F4DD}",settings:"\u2699\uFE0F"};
 var _ni=navItems,_sp=statusPill,_hv=homeView,_sr=showResults;
-navItems=function(){return _ni().map(function(n){var ic=ICON[n[0]]||"\u2022";return [n[0],'<span class="ic">'+ic+'</span><span class="lb">'+n[1]+'</span>']})};
+navItems=function(){return _ni().filter(function(n){return !(isViewer()&&n[0]==="activity")}).map(function(n){var ic=ICON[n[0]]||"\u2022";return [n[0],'<span class="ic">'+ic+'</span><span class="lb">'+n[1]+'</span>']})};
 statusPill=function(){var s=_sp(),t=s.t||"";
   if(/^Live/.test(t))s.t="\u25CF Live";
   else if(/Not live/.test(t))s.t="\u21BB Tap to refresh";
   else if(/^Offline/.test(t))s.t="Offline - changes not saved";
   return s};
+function isViewer(){try{return !isAdmin()&&role()==="viewer"}catch(e){return false}}
 function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function tile(ic,t,sub,fn){return '<button class="qt" onclick="'+fn+'"><span class="qi">'+ic+'</span><b>'+t+'</b><small>'+sub+'</small></button>'}
 homeView=function(){
@@ -17,7 +18,7 @@ homeView=function(){
   var hero='<div class="hero"><div class="hi">'+greet()+', '+nm+' \u{1F44B}</div>'
    +'<form class="hs" onsubmit="return uxHomeSearch(event)"><input id="hq" type="search" placeholder="\u{1F50D} Search a code, e.g. 22100J" autocomplete="off"><button class="btn" type="submit">Search</button></form></div>'
    +'<div class="qts">'+tile("\u{1F4D6}","Price List","Browse all pages","go(\'pages\')")
-   +(isAdmin()?tile("\u{1F4CB}","Price lists","Wholesale / Retail","go(\'lists\')")+tile("\u{1F552}","Old rates","Compare earlier","go(\'old\')"):tile("\u{1F4DD}","My activity","What I changed","go(\'activity\')"))
+   +(isAdmin()?tile("\u{1F4CB}","Price lists","Wholesale / Retail","go(\'lists\')")+tile("\u{1F552}","Old rates","Compare earlier","go(\'old\')"):(isViewer()?tile("\u2699\uFE0F","Settings","My account","go(\'settings\')"):tile("\u{1F4DD}","My activity","What I changed","go(\'activity\')")))
    +'</div>';
   return hero+h;
 };
@@ -42,8 +43,8 @@ function typing(t){return t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.id!=
 function focusSearch(){go("pages");setTimeout(function(){var q=document.getElementById("q");if(q){q.focus();q.select()}},30)}
 function hl(d){var rs=[].slice.call(document.querySelectorAll("#out .res"));if(!rs.length)return;var i=rs.findIndex(function(r){return r.classList.contains("kbsel")});
   if(i>=0)rs[i].classList.remove("kbsel");i=Math.max(0,Math.min(rs.length-1,i<0?(d>0?0:rs.length-1):i+d));rs[i].classList.add("kbsel");rs[i].scrollIntoView({block:"center",behavior:"smooth"})}
-var KEYS=[["F2","Search","s"],["Alt+H","Home","home"],["Alt+P","Price List","pages"],["Alt+L","Price lists","lists","a"],["Alt+O","Old rates","old","a"],["Alt+A","Accounts","accounts","a"],["Alt+Y","Activity","activity"],["Alt+E","Edit mode","e","ed"],["Esc","Clear / Back","x"]];
-function allowed(k){return !k[3]||(k[3]==="a"?isAdmin():canEditRaw())}
+var KEYS=[["F2","Search","s"],["Alt+H","Home","home"],["Alt+P","Price List","pages"],["Alt+L","Price lists","lists","a"],["Alt+O","Old rates","old","a"],["Alt+A","Accounts","accounts","a"],["Alt+Y","Activity","activity","n"],["Alt+E","Edit mode","e","ed"],["Esc","Clear / Back","x"]];
+function allowed(k){return k[3]==="n"?!isViewer():!k[3]||(k[3]==="a"?isAdmin():canEditRaw())}
 function canEditRaw(){try{return isAdmin()||role()==="editor"}catch(e){return false}}
 function drawBar(){var b=document.getElementById("kbbar");if(!S.me){if(b)b.remove();return}
   if(!b){b=document.createElement("div");b.id="kbbar";document.body.appendChild(b)}
