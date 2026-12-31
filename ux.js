@@ -66,4 +66,14 @@ document.addEventListener("keydown",function(e){
   }
 });
 var _r2=render;render=function(){_r2.apply(this,arguments);drawBar()};
+
+/* ---- Silent auto-refresh every 30 min (skips when you are busy) ---- */
+var AR=30*60*1000,lastAR=Date.now();
+function busy(){var a=document.activeElement;
+  return !S.me||S.em||S.pend>0||document.querySelector("#modal .box,.modal .box")||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)}
+async function autoRefresh(){
+  if(document.visibilityState!=="visible"||busy()||!navigator.onLine)return;
+  try{lastAR=Date.now();await loadAll();if(!busy())render()}catch(e){}}
+setInterval(function(){if(Date.now()-lastAR>=AR)autoRefresh()},60000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-lastAR>=AR)autoRefresh()});
 })();
