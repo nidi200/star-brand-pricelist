@@ -109,3 +109,4 @@ img{max-width:100%}
   .content{padding-bottom:48px}
 }
 .res.kbsel{outline:3px solid #c8281e;outline-offset:-3px;background:#fff6f5}
+.vw .pill{display:none!important}

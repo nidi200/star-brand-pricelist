@@ -65,7 +65,7 @@ document.addEventListener("keydown",function(e){
     else if(k==="Enter"){var r=document.querySelector("#out .res.kbsel");if(r){e.preventDefault();var b=r.querySelector(".shr .btn:last-child");if(b)b.click()}}
   }
 });
-var _r2=render;render=function(){_r2.apply(this,arguments);drawBar()};
+var _r2=render;render=function(){_r2.apply(this,arguments);try{document.body.classList.toggle("vw",isViewer())}catch(e){}drawBar()};
 
 /* ---- Silent auto-refresh every 30 min (skips when you are busy) ---- */
 var AR=30*60*1000,lastAR=Date.now();
