@@ -12,3 +12,9 @@ GitHub > Actions > "Build Android APK" > Run workflow. When it finishes, downloa
 `G-Star-Price-List-apk` artifact, unzip it and install `G-Star-Price-List.apk`
 (allow "install unknown apps" on the phone). The app opens the live site, so website
 updates reach it without a new APK.
+
+## iPhone / iPad
+There is no APK for iOS. Open https://g-star-pricelist.vercel.app in **Safari**, tap Share >
+**Add to Home Screen**. It then opens full screen like an app, with the G Star icon, and
+always shows the latest rates. (A real App Store / TestFlight app needs a paid Apple Developer
+account; `.github/workflows/Ios.yml` only builds a simulator test app, which cannot be installed on a phone.)
