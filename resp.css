@@ -73,3 +73,32 @@ img{max-width:100%}
   .top .t{font-size:14px}
 }
 @media print{.side,.bnav,.top{display:none!important}.content{max-width:none}}
+
+/* ---------- UX layer (ux.js) ---------- */
+.side button.n{display:flex;align-items:center;gap:10px}
+.side .ic{width:22px;text-align:center;font-size:16px}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bnav .ic{font-size:20px;line-height:1}
+.bnav .lb{font-size:11px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#0b2a6f,#1d4bb5);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.hero .hi{font-size:18px;font-weight:bold;margin-bottom:10px}
+.hs{display:flex;gap:8px}
+.hs input{flex:1;font-size:17px;border:0;background:#fffbe0}
+.hs .btn{background:#c8281e;min-height:44px}
+.qts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:14px}
+.qt{background:#fff;border:1px solid #d6d9e0;border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#0b2a6f;min-height:92px}
+.qt .qi{font-size:26px}.qt small{color:#667;font-size:11px;text-align:center}
+.qt:active{background:#eef2fb}
+.grid3 .stat{font-size:12px}
+.rate{font-size:20px;color:#0b2a6f}
+.shr{display:flex;gap:8px;margin-top:8px}
+.pill{font-weight:bold;padding:5px 10px;border-radius:999px;cursor:pointer}
+.card:has(>#q){position:sticky;top:54px;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+#q{min-height:48px}
+@media(max-width:599px){
+  .top .small{display:none}
+  .top .t{font-size:15px}
+  .hero{padding:14px}
+  .shr .btn{flex:1}
+  .card:has(>#q){top:50px}
+}
