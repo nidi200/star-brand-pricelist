@@ -18,3 +18,8 @@ There is no APK for iOS. Open https://g-star-pricelist.vercel.app in **Safari**,
 **Add to Home Screen**. It then opens full screen like an app, with the G Star icon, and
 always shows the latest rates. (A real App Store / TestFlight app needs a paid Apple Developer
 account; `.github/workflows/Ios.yml` only builds a simulator test app, which cannot be installed on a phone.)
+
+## Building app.js
+`app.js` is a generated single-file bundle of all scripts (faster start-up). After editing any source script
+(`app-orig.js`, `ui.js`, `ux.js`, `ann.js`, ...), run `node build.js` and commit the new `app.js`.
+The list of files and patches lives in `loader.src.js`.
