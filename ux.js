@@ -88,4 +88,31 @@ function credit(){
 var _r3=render;render=function(){_r3.apply(this,arguments);credit()};
 var _sl=showLogin;showLogin=async function(){var r=await _sl.apply(this,arguments);credit();return r};
 credit();
+
+/* ---- Images: re-sign expired links, retry broken photos ---- */
+var IMGT={};
+var _fi=fillImages;
+fillImages=function(){var now=Date.now();
+  Object.keys(S.imgs||{}).forEach(function(p){if(!IMGT[p])IMGT[p]=now;else if(now-IMGT[p]>9*3600*1000){delete S.imgs[p];delete IMGT[p]}});
+  return _fi.apply(this,arguments)};
+var RETRY={},rtm=null;
+document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||!t.getAttribute("data-p"))return;
+  var p=t.getAttribute("data-p");if(RETRY[p]&&Date.now()-RETRY[p]<60000)return;RETRY[p]=Date.now();
+  delete S.imgs[p];delete IMGT[p];t.removeAttribute("src");clearTimeout(rtm);rtm=setTimeout(function(){try{fillImages()}catch(x){}},300)},true);
+
+/* ---- Main admin: quick Add / Remove next to Edit in search results ---- */
+function isMain(){try{return !!(S.me&&S.me.is_main)}catch(e){return false}}
+window.uxAddLike=function(id){var p=(S.products||[]).filter(function(x){return x.id===id})[0];if(!p)return;
+  editItem(null,p.page);
+  var set=function(k,v){var el=document.getElementById(k);if(el&&v!=null)el.value=v};
+  set("e_cat",p.category);set("e_size",p.size);set("e_type",p.type);set("e_ctn",p.ctn);set("e_cap",p.cap_kg);set("e_det",p.details);
+  var m=document.getElementById("e_model");if(m)m.focus()};
+var _sr2=showResults;
+showResults=function(){_sr2.apply(this,arguments);if(!isMain())return;
+  document.querySelectorAll("#out .res").forEach(function(r){
+    if(r.querySelector(".uxq"))return;var b=r.querySelector('button[onclick^="editItem("]');if(!b)return;
+    var m=/editItem\('([^']+)'/.exec(b.getAttribute("onclick"));if(!m)return;var id=m[1];
+    var s=document.createElement("span");s.className="uxq";
+    s.innerHTML=' <button class="btn sec sm" onclick="uxAddLike(\''+id+'\')">&#10133; Add similar</button> <button class="btn red sm" onclick="delRow(\''+id+'\')">&#128465; Remove</button>';
+    b.parentNode.appendChild(s)})};
 })();
