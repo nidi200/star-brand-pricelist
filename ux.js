@@ -76,4 +76,16 @@ async function autoRefresh(){
   try{lastAR=Date.now();await loadAll();if(!busy())render()}catch(e){}}
 setInterval(function(){if(Date.now()-lastAR>=AR)autoRefresh()},60000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-lastAR>=AR)autoRefresh()});
+
+/* ---- Credit line ---- */
+var CR='Created by <b>Nidil Nepal</b><br>&copy; All rights reserved by <b>Movers and Lifter</b>';
+function credit(){
+  try{
+    var sd=document.querySelector(".side");if(sd&&!sd.querySelector(".credit")){var d=document.createElement("div");d.className="credit side-c";d.innerHTML=CR;sd.appendChild(d)}
+    var ct=document.querySelector(".content");if(ct&&!ct.querySelector(".credit")){var e=document.createElement("div");e.className="credit foot-c";e.innerHTML=CR;ct.appendChild(e)}
+    var c=document.querySelector(".center");if(c&&!c.querySelector(".credit")){var f=document.createElement("div");f.className="credit login-c";f.innerHTML=CR;c.appendChild(f)}
+  }catch(x){}}
+var _r3=render;render=function(){_r3.apply(this,arguments);credit()};
+var _sl=showLogin;showLogin=async function(){var r=await _sl.apply(this,arguments);credit();return r};
+credit();
 })();
