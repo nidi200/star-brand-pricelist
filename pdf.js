@@ -4,7 +4,7 @@ var _pv=pagesView;
 pagesView=function(){
   return _pv().replace('<button class="btn sec" onclick="expM()">Export</button>','<button class="btn" onclick="pdfM()">&#128196; PDF</button><button class="btn sec" onclick="expM()">Export</button>');
 };
-var DEF_TITLE="MOVERS AND LIFTER PRICE LIST";
+var DEF_TITLE="MOVERS AND LIFTERS PRICE LIST";
 function lsGet(){try{return localStorage.getItem("pdfTitle")||DEF_TITLE}catch(e){return DEF_TITLE}}
 function lsSet(v){try{localStorage.setItem("pdfTitle",v)}catch(e){}}
 function ls(src,ok){return new Promise(function(res,rej){if(ok())return res();var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error("Could not load the PDF library (internet needed)"))};document.head.appendChild(s)})}

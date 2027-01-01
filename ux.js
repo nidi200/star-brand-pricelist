@@ -78,7 +78,7 @@ setInterval(function(){if(Date.now()-lastAR>=AR)autoRefresh()},60000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-lastAR>=AR)autoRefresh()});
 
 /* ---- Credit line ---- */
-var CR='Created by <b>Nidil Nepal</b><br>&copy; All rights reserved by <b>Movers and Lifter</b>';
+var CR='Created by <b>Nidil Nepal</b><br>&copy; All rights reserved by <b>Movers and Lifters</b>';
 function credit(){
   try{
     var sd=document.querySelector(".side");if(sd&&!sd.querySelector(".credit")){var d=document.createElement("div");d.className="credit side-c";d.innerHTML=CR;sd.appendChild(d)}

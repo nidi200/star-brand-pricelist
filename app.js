@@ -128,7 +128,7 @@ var _pv=pagesView;
 pagesView=function(){
   return _pv().replace('<button class="btn sec" onclick="expM()">Export</button>','<button class="btn" onclick="pdfM()">&#128196; PDF</button><button class="btn sec" onclick="expM()">Export</button>');
 };
-var DEF_TITLE="MOVERS AND LIFTER PRICE LIST";
+var DEF_TITLE="MOVERS AND LIFTERS PRICE LIST";
 function lsGet(){try{return localStorage.getItem("pdfTitle")||DEF_TITLE}catch(e){return DEF_TITLE}}
 function lsSet(v){try{localStorage.setItem("pdfTitle",v)}catch(e){}}
 function ls(src,ok){return new Promise(function(res,rej){if(ok())return res();var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error("Could not load the PDF library (internet needed)"))};document.head.appendChild(s)})}
@@ -1413,7 +1413,7 @@ setInterval(function(){if(Date.now()-lastAR>=AR)autoRefresh()},60000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&Date.now()-lastAR>=AR)autoRefresh()});
 
 /* ---- Credit line ---- */
-var CR='Created by <b>Nidil Nepal</b><br>&copy; All rights reserved by <b>Movers and Lifter</b>';
+var CR='Created by <b>Nidil Nepal</b><br>&copy; All rights reserved by <b>Movers and Lifters</b>';
 function credit(){
   try{
     var sd=document.querySelector(".side");if(sd&&!sd.querySelector(".credit")){var d=document.createElement("div");d.className="credit side-c";d.innerHTML=CR;sd.appendChild(d)}
