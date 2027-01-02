@@ -869,6 +869,24 @@ function diffTxt(oldv,newv){
   var pc=oldv?" ("+(d>0?"+":"")+(d/oldv*100).toFixed(1)+"%)":"";
   return(d>0?"&#9650; +":"&#9660; ")+Math.abs(d).toFixed(2).replace(/\.00$/,"")+pc
 }
+
+/* main admin only: edit / delete a product straight from a compare card */
+function cq(l,q){
+  if(!(S.me&&S.me.is_main)||(S.arch||[]).some(function(a){return a.id===l.id}))return"";
+  return' <span class="cq" style="white-space:nowrap"><button class="btn sec sm" onclick="cmpEdit(\''+l.id+"','"+q.id+'\')">&#9998; Edit</button> <button class="btn red sm" onclick="cmpDel(\''+l.id+"','"+q.id+'\')">&#128465; Delete</button></span>'
+}
+var CTX=null;
+function useList(lid){if(CTX)return;CTX={lid:lid,list:S.listId,prods:S.products,page:S.page};S.listId=lid;S.products=S.all[lid]||[]}
+async function fin(){
+  if(!CTX)return;var m=document.getElementById("modal");if(m&&m.innerHTML.trim())return;
+  var c=CTX;CTX=null;
+  try{S.all[c.lid]=await fetchProducts(c.lid)}catch(e){}
+  S.listId=c.list;S.products=c.prods;S.page=c.page;cmpDraw()
+}
+window.cmpEdit=function(lid,pid){useList(lid);editItem(pid)};
+window.cmpDel=async function(lid,pid){useList(lid);try{await delRow(pid)}finally{setTimeout(fin,50)}};
+var _cm=closeM;closeM=function(){_cm.apply(this,arguments);setTimeout(fin,50)};
+var _si=saveItem;saveItem=async function(){var r=await _si.apply(this,arguments);setTimeout(fin,300);return r};
 window.cmpDraw=function(){
   var box=document.getElementById("cbox");if(!box||!S.all)return;
   var B=build(),ids=B.ids,lists=ids.map(function(i){return allL().filter(function(l){return l.id===i})[0]});
@@ -889,7 +907,7 @@ window.cmpDraw=function(){
       if(!q)return'<div class="small" style="opacity:.7">'+esc(lbl(l))+": not in this list</div>";
       var v=rt(q.rate),d=prevv!==null&&v!==null?diffTxt(prevv,v):"";
       var col=d?(v>prevv?"#b00020":"#157a2f"):"inherit";
-      var line='<div style="'+(isLast?"font-weight:bold;font-size:17px;":"")+(isLast&&d?"background:#fff6cc;border-radius:6px;padding:2px 6px;margin:2px -6px;":"")+'"><span class="small" style="font-weight:normal">'+esc(lbl(l))+" "+esc(dshort(l.created_at))+":</span> Rs "+money(q.rate)+(d?' <span style="color:'+col+';font-size:13px">'+d+"</span>":"")+"</div>";
+      var line='<div style="'+(isLast?"font-weight:bold;font-size:17px;":"")+(isLast&&d?"background:#fff6cc;border-radius:6px;padding:2px 6px;margin:2px -6px;":"")+'"><span class="small" style="font-weight:normal">'+esc(lbl(l))+" "+esc(dshort(l.created_at))+":</span> Rs "+money(q.rate)+(d?' <span style="color:'+col+';font-size:13px">'+d+"</span>":"")+cq(l,q)+"</div>";
       if(v!==null)prevv=v;
       return line
     }).join("");
